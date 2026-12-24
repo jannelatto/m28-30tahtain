@@ -3,10 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#2c4c3b">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
 <title>Perinnekiväärin tähtäinasetus:Janne Latto 2026</title>
 <style>
   :root {
@@ -228,8 +224,8 @@
 <body>
 <div class="container">
   <header>
-    <h1>Perinnekiväärin tähtäinasetus:Janne Latto 2026</h1>
-    <p>Kivääri m/28-30 &middot; Mansner-tangenttitähtäin &middot; Tähtäinväli 590 mm &middot; Etutähtäimen sivusäätö 5 cm / piirtoväli (300 m)</p>
+    <h1>Perinnekiväärin tähtäinasetus: Janne Latto 2026</h1>
+    <p>Kivääri m/28-30 &middot; Tähtäinväli 590 mm &middot; Etutähtäimen sivusäätö 5 cm / piirtoväli (300 m)</p>
   </header>
 
   <div class="layout">
@@ -250,7 +246,7 @@
       </div>
 
       <div class="target-hint">
-        Klikkaa tai napauta taulua merkitäksesi kohdistusosumat. Renkaiden väli on 5 cm (sisäkymppi 5 cm, 10-rengas 10 cm, taulun 03 valkoinen keskiö 15 cm, 1-rengas 100 cm). Vihreä risti on keskipiste (MPI).
+        Klikkaa tai napauta taulua merkitäksesi kohdistusosumat. Renkaiden väli on 5 cm (napakymppi 5 cm, 10-rengas 10 cm, taulun 03 valkoinen keskiö 15 cm, 1-rengas 100 cm). Vihreä risti on keskipiste (MPI).
       </div>
     </section>
 
@@ -286,13 +282,13 @@
       <div class="card">
         <h2>Korjaussuositus</h2>
         <div class="metric">
-          <div class="metric-label">Keskimääräinen osumapiste (MPI)</div>
+          <div class="metric-label">Iskemäkeskeispiste (MPI)</div>
           <div id="mpiValue" class="metric-value">Ei osumia</div>
           <div id="mpiSub" class="metric-sub">Merkitse vähintään yksi osuma tauluun.</div>
         </div>
 
         <div class="metric">
-          <div class="metric-label">Takatähtäimen korkeussäätö (Mansner)</div>
+          <div class="metric-label">Takatähtäimen korkeussäätö </div>
           <div id="elevValue" class="metric-value">&mdash;</div>
           <div id="elevSub" class="metric-sub"></div>
           <div id="elevWarn" class="warn"></div>
@@ -730,10 +726,6 @@
   subSelect.addEventListener("change", render);
 
   render();
-
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
-  }
 })();
 </script>
 </body>
