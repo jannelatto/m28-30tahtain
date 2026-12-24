@@ -1,0 +1,18 @@
+{
+  "name": "Perinnekiväärin tähtäinasetus:Janne Latto 2026",
+  "short_name": "m/28-30 Tähtäin",
+  "description": "Kiväärin m/28-30 Mansner-takatähtäimen ja etutähtäimen sivusäädön offline-kohdistussovellus tauluille 03 (150 m) ja 01 (300 m).",
+  "lang": "fi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f5f0",
+  "theme_color": "#2c4c3b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

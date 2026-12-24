@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2c4c3b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Perinnekiväärin tähtäinasetus:Janne Latto 2026</title>
+<style>
+  :root {
+    --bg: #f4f5f0;
+    --panel: #ffffff;
+    --ink: #1b221e;
+    --muted: #526058;
+    --accent: #2c4c3b;
+    --border: #cfd6d1;
+    --warn: #b45309;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  header {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    margin: 0 0 4px 0;
+    font-size: 1.4rem;
+    letter-spacing: 0.01em;
+  }
+  header p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .target-panel {
+    flex: 1 1 680px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .target-toolbar {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  button {
+    border: 1px solid var(--border);
+    background: #f8faf8;
+    color: var(--ink);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #e9eeea;
+  }
+  button.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .canvas-wrap {
+    width: 100%;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    padding: 4px;
+  }
+  canvas {
+    width: 100%;
+    max-width: 840px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #faf9f2;
+    border: 2px solid #2b2b2b;
+    border-radius: 6px;
+    cursor: crosshair;
+    touch-action: manipulation;
+  }
+  .target-hint {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .side-panel {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .card h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  .field-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  select {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .metric {
+    padding: 10px 12px;
+    background: #f5f7f5;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    margin-bottom: 10px;
+  }
+  .metric:last-child {
+    margin-bottom: 0;
+  }
+  .metric-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .metric-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .metric-sub {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .warn {
+    color: var(--warn);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .shot-list {
+    max-height: 160px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+    margin: 8px 0 0 0;
+    padding-left: 18px;
+  }
+  .shot-list li {
+    margin-bottom: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 5px 4px;
+    text-align: right;
+  }
+  th:first-child, td:first-child {
+    text-align: left;
+  }
+  th {
+    color: var(--muted);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Perinnekiväärin tähtäinasetus:Janne Latto 2026</h1>
+    <p>Kivääri m/28-30 &middot; Mansner-tangenttitähtäin &middot; Tähtäinväli 590 mm &middot; Etutähtäimen sivusäätö 5 cm / piirtoväli (300 m)</p>
+  </header>
+
+  <div class="layout">
+    <section class="target-panel">
+      <div class="target-toolbar">
+        <div class="btn-group">
+          <button id="btn03" type="button" class="active">Taulu 03 (150 m, musta 6–9, valk. keskiö)</button>
+          <button id="btn01" type="button">Taulu 01 (300 m, musta 5–10)</button>
+        </div>
+        <div class="btn-group">
+          <button id="btnUndo" type="button">Poista viimeinen</button>
+          <button id="btnClear" type="button">Tyhjennä osumat</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="targetCanvas" width="900" height="900"></canvas>
+      </div>
+
+      <div class="target-hint">
+        Klikkaa tai napauta taulua merkitäksesi kohdistusosumat. Renkaiden väli on 5 cm (sisäkymppi 5 cm, 10-rengas 10 cm, taulun 03 valkoinen keskiö 15 cm, 1-rengas 100 cm). Vihreä risti on keskipiste (MPI).
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="card">
+        <h2>Nykyinen takatähtäinasetus</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="majorSelect">Päänumero (1–6)</label>
+            <select id="majorSelect">
+              <option value="1">1 (perusasetus, 0,00 mm)</option>
+              <option value="2">2 (0,18 mm)</option>
+              <option value="3">3 (0,63 mm)</option>
+              <option value="4">4 (1,17 mm)</option>
+              <option value="5">5 (1,85 mm)</option>
+              <option value="6">6 (2,65 mm)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="subSelect">Välipykälä (0–4)</label>
+            <select id="subSelect">
+              <option value="0">+0 pykälää</option>
+              <option value="1">+1 pykälä (1/5)</option>
+              <option value="2">+2 pykälää (2/5)</option>
+              <option value="3">+3 pykälää (3/5)</option>
+              <option value="4">+4 pykälää (4/5)</option>
+            </select>
+          </div>
+        </div>
+        <div id="currentElevationInfo" class="metric-sub">Nykyinen korotus perusasetuksesta: 0,000 mm</div>
+      </div>
+
+      <div class="card">
+        <h2>Korjaussuositus</h2>
+        <div class="metric">
+          <div class="metric-label">Keskimääräinen osumapiste (MPI)</div>
+          <div id="mpiValue" class="metric-value">Ei osumia</div>
+          <div id="mpiSub" class="metric-sub">Merkitse vähintään yksi osuma tauluun.</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">Takatähtäimen korkeussäätö (Mansner)</div>
+          <div id="elevValue" class="metric-value">&mdash;</div>
+          <div id="elevSub" class="metric-sub"></div>
+          <div id="elevWarn" class="warn"></div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">Etutähtäimen sivusäätö</div>
+          <div id="windValue" class="metric-value">&mdash;</div>
+          <div id="windSub" class="metric-sub"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Merkityt osumat (<span id="shotCount">0</span>)</h2>
+        <div class="metric">
+          <div class="metric-label">Yhteistulos</div>
+          <div id="scoreTotal" class="metric-value">0 pistettä (0*)</div>
+          <div id="scoreSub" class="metric-sub">Maksimi 0 pistettä &middot; Sisäkymppi (&empty; 5 cm) merkitty tähdellä (*)</div>
+        </div>
+        <ol id="shotList" class="shot-list"></ol>
+      </div>
+
+      <div class="card">
+        <h2>Mansner-nousutaulukko (590 mm)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Väli</th>
+              <th>1 pykälä</th>
+              <th>150 m</th>
+              <th>300 m</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1 &rarr; 2</td><td>0,036 mm</td><td>0,92 cm</td><td>1,83 cm</td></tr>
+            <tr><td>2 &rarr; 3</td><td>0,090 mm</td><td>2,29 cm</td><td>4,58 cm</td></tr>
+            <tr><td>3 &rarr; 4</td><td>0,108 mm</td><td>2,75 cm</td><td>5,49 cm</td></tr>
+            <tr><td>4 &rarr; 5</td><td>0,136 mm</td><td>3,46 cm</td><td>6,92 cm</td></tr>
+            <tr><td>5 &rarr; 6</td><td>0,160 mm</td><td>4,07 cm</td><td>8,14 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  const SIGHT_RADIUS_MM = 590;
+  const INNER_TEN_RADIUS_CM = 2.5;
+  const MAJOR_HEIGHTS_MM = {
+    1: 0.00,
+    2: 0.18,
+    3: 0.63,
+    4: 1.17,
+    5: 1.85,
+    6: 2.65
+  };
+
+  const TARGETS = {
+    "03": { name: "03", distanceM: 150, blackFromRing: 6, whiteCenterRadiusCm: 7.5 },
+    "01": { name: "01", distanceM: 300, blackFromRing: 5, whiteCenterRadiusCm: 0 }
+  };
+
+  const HALF_SPAN_CM = 55;
+
+  let activeTarget = "03";
+  let shots = [];
+
+  const notches = [];
+  for (let major = 1; major <= 5; major++) {
+    const h0 = MAJOR_HEIGHTS_MM[major];
+    const h1 = MAJOR_HEIGHTS_MM[major + 1];
+    const stepMm = (h1 - h0) / 5;
+    for (let sub = 0; sub < 5; sub++) {
+      notches.push({
+        index: notches.length,
+        major: major,
+        sub: sub,
+        heightMm: h0 + stepMm * sub
+      });
+    }
+  }
+  notches.push({
+    index: notches.length,
+    major: 6,
+    sub: 0,
+    heightMm: MAJOR_HEIGHTS_MM[6]
+  });
+
+  const canvas = document.getElementById("targetCanvas");
+  const ctx = canvas.getContext("2d");
+  const btn03 = document.getElementById("btn03");
+  const btn01 = document.getElementById("btn01");
+  const btnUndo = document.getElementById("btnUndo");
+  const btnClear = document.getElementById("btnClear");
+  const majorSelect = document.getElementById("majorSelect");
+  const subSelect = document.getElementById("subSelect");
+  const currentElevationInfo = document.getElementById("currentElevationInfo");
+  const mpiValue = document.getElementById("mpiValue");
+  const mpiSub = document.getElementById("mpiSub");
+  const elevValue = document.getElementById("elevValue");
+  const elevSub = document.getElementById("elevSub");
+  const elevWarn = document.getElementById("elevWarn");
+  const windValue = document.getElementById("windValue");
+  const windSub = document.getElementById("windSub");
+  const shotCount = document.getElementById("shotCount");
+  const scoreTotal = document.getElementById("scoreTotal");
+  const scoreSub = document.getElementById("scoreSub");
+  const shotList = document.getElementById("shotList");
+
+  function fmt(num, digits) {
+    return num.toFixed(digits).replace(".", ",");
+  }
+
+  function formatNotch(n) {
+    return n.sub === 0 ? "asetus " + n.major : "asetus " + n.major + " + " + n.sub + " pyk.";
+  }
+
+  function isOnBlack(radiusCm, cfg) {
+    const blackRadiusCm = (11 - cfg.blackFromRing) * 5;
+    return radiusCm <= blackRadiusCm && radiusCm > cfg.whiteCenterRadiusCm;
+  }
+
+  function getShotScore(xCm, yCm) {
+    const dist = Math.hypot(xCm, yCm);
+    const innerTen = dist <= INNER_TEN_RADIUS_CM;
+    for (let ring = 10; ring >= 1; ring--) {
+      const outerRadius = (11 - ring) * 5;
+      if (dist <= outerRadius) {
+        return { points: ring, innerTen: innerTen, label: innerTen ? "10*" : String(ring) };
+      }
+    }
+    return { points: 0, innerTen: false, label: "0" };
+  }
+
+  function getCurrentNotch() {
+    const major = Number(majorSelect.value);
+    const sub = major === 6 ? 0 : Number(subSelect.value);
+    return notches.find(function (n) {
+      return n.major === major && n.sub === sub;
+    }) || notches[0];
+  }
+
+  function cmToPxX(xCm) {
+    return ((xCm + HALF_SPAN_CM) / (2 * HALF_SPAN_CM)) * canvas.width;
+  }
+
+  function cmToPxY(yCm) {
+    return ((HALF_SPAN_CM - yCm) / (2 * HALF_SPAN_CM)) * canvas.height;
+  }
+
+  function pxPerCm() {
+    return canvas.width / (2 * HALF_SPAN_CM);
+  }
+
+  function drawTarget() {
+    const cfg = TARGETS[activeTarget];
+    const scale = pxPerCm();
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#f4f1e1";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.06)";
+    ctx.lineWidth = 1;
+    for (let cm = -50; cm <= 50; cm += 5) {
+      const px = cmToPxX(cm);
+      const py = cmToPxY(cm);
+      ctx.beginPath();
+      ctx.moveTo(px, 0);
+      ctx.lineTo(px, canvas.height);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, py);
+      ctx.lineTo(canvas.width, py);
+      ctx.stroke();
+    }
+
+    const blackRadiusCm = (11 - cfg.blackFromRing) * 5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, blackRadiusCm * scale, 0, Math.PI * 2);
+    ctx.fillStyle = "#191919";
+    ctx.fill();
+
+    if (cfg.whiteCenterRadiusCm > 0) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, cfg.whiteCenterRadiusCm * scale, 0, Math.PI * 2);
+      ctx.fillStyle = "#f4f1e1";
+      ctx.fill();
+    }
+
+    for (let ring = 1; ring <= 10; ring++) {
+      const rCm = (11 - ring) * 5;
+      const onBlack = isOnBlack(rCm, cfg);
+      ctx.beginPath();
+      ctx.arc(cx, cy, rCm * scale, 0, Math.PI * 2);
+      ctx.strokeStyle = onBlack ? "#e8e8e8" : "#242424";
+      ctx.lineWidth = ring === cfg.blackFromRing ? 2.2 : 1.5;
+      ctx.stroke();
+    }
+
+    const innerOnBlack = isOnBlack(INNER_TEN_RADIUS_CM, cfg);
+    ctx.beginPath();
+    ctx.arc(cx, cy, INNER_TEN_RADIUS_CM * scale, 0, Math.PI * 2);
+    ctx.strokeStyle = innerOnBlack ? "#f0f0f0" : "#222222";
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.font = "bold 18px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let ring = 1; ring <= 9; ring++) {
+      const outerR = (11 - ring) * 5;
+      const midR = ring === 9 && cfg.whiteCenterRadiusCm === 7.5 ? 8.75 : outerR - 2.5;
+      const onBlack = isOnBlack(midR, cfg);
+      ctx.fillStyle = onBlack ? "#f0f0f0" : "#222222";
+      ctx.fillText(String(ring), cx + midR * scale, cy);
+      ctx.fillText(String(ring), cx - midR * scale, cy);
+      ctx.fillText(String(ring), cx, cy - midR * scale);
+      ctx.fillText(String(ring), cx, cy + midR * scale);
+    }
+
+    ctx.strokeStyle = innerOnBlack ? "#f0f0f0" : "#222222";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 6, cy);
+    ctx.lineTo(cx + 6, cy);
+    ctx.moveTo(cx, cy - 6);
+    ctx.lineTo(cx, cy + 6);
+    ctx.stroke();
+
+    shots.forEach(function (s, idx) {
+      const px = cmToPxX(s.xCm);
+      const py = cmToPxY(s.yCm);
+      ctx.beginPath();
+      ctx.arc(px, py, 9, 0, Math.PI * 2);
+      ctx.fillStyle = "#d92626";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillText(String(idx + 1), px, py + 0.5);
+    });
+
+    if (shots.length > 0) {
+      const avgX = shots.reduce(function (a, b) { return a + b.xCm; }, 0) / shots.length;
+      const avgY = shots.reduce(function (a, b) { return a + b.yCm; }, 0) / shots.length;
+      const mx = cmToPxX(avgX);
+      const my = cmToPxY(avgY);
+
+      ctx.strokeStyle = "#16a34a";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(mx - 14, my);
+      ctx.lineTo(mx + 14, my);
+      ctx.moveTo(mx, my - 14);
+      ctx.lineTo(mx, my + 14);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(mx, my, 6, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  function updateCalculations() {
+    const cfg = TARGETS[activeTarget];
+    const distMm = cfg.distanceM * 1000;
+    const current = getCurrentNotch();
+
+    subSelect.disabled = current.major === 6;
+    if (current.major === 6) {
+      subSelect.value = "0";
+    }
+
+    currentElevationInfo.textContent =
+      "Nykyinen asetus: " + formatNotch(current) +
+      " (" + fmt(current.heightMm, 3) + " mm perusasetuksesta)";
+
+    let totalPoints = 0;
+    let innerTenCount = 0;
+
+    shotCount.textContent = String(shots.length);
+    shotList.innerHTML = "";
+    shots.forEach(function (s) {
+      const sc = getShotScore(s.xCm, s.yCm);
+      totalPoints += sc.points;
+      if (sc.innerTen) {
+        innerTenCount += 1;
+      }
+      const li = document.createElement("li");
+      const hDir = s.xCm >= 0 ? "oikealla" : "vasemmalla";
+      const vDir = s.yCm >= 0 ? "ylhäällä" : "alhaalla";
+      li.textContent =
+        sc.label + " p — " +
+        fmt(Math.abs(s.xCm), 1) + " cm " + hDir + ", " +
+        fmt(Math.abs(s.yCm), 1) + " cm " + vDir;
+      shotList.appendChild(li);
+    });
+
+    const maxPoints = shots.length * 10;
+    const avgScore = shots.length > 0 ? totalPoints / shots.length : 0;
+    scoreTotal.textContent = totalPoints + " pistettä (" + innerTenCount + "*)";
+    scoreSub.textContent =
+      shots.length > 0
+        ? "Maksimi " + maxPoints + " pistettä · Keskiarvo " + fmt(avgScore, 2) + " p/laukaus"
+        : "Maksimi 0 pistettä · Sisäkymppi (Ø 5 cm) merkitty tähdellä (*)";
+
+    if (shots.length === 0) {
+      mpiValue.textContent = "Ei osumia";
+      mpiSub.textContent = "Merkitse vähintään yksi osuma tauluun.";
+      elevValue.innerHTML = "&mdash;";
+      elevSub.textContent = "";
+      elevWarn.textContent = "";
+      windValue.innerHTML = "&mdash;";
+      windSub.textContent = "";
+      return;
+    }
+
+    const avgX = shots.reduce(function (a, b) { return a + b.xCm; }, 0) / shots.length;
+    const avgY = shots.reduce(function (a, b) { return a + b.yCm; }, 0) / shots.length;
+
+    const xText = Math.abs(avgX) < 0.05
+      ? "0,0 cm sivussa"
+      : fmt(Math.abs(avgX), 1) + " cm " + (avgX > 0 ? "oikealla" : "vasemmalla");
+    const yText = Math.abs(avgY) < 0.05
+      ? "0,0 cm korossa"
+      : fmt(Math.abs(avgY), 1) + " cm " + (avgY > 0 ? "ylhäällä" : "alhaalla");
+
+    mpiValue.textContent = xText + " / " + yText;
+    mpiSub.textContent = "Etäisyys " + cfg.distanceM + " m (taulu " + cfg.name + "), osumia " + shots.length + " kpl.";
+
+    const neededShiftUpCm = -avgY;
+    const neededDeltaHeightMm = (neededShiftUpCm * 10) * (SIGHT_RADIUS_MM / distMm);
+    const targetHeightMm = current.heightMm + neededDeltaHeightMm;
+
+    let bestNotch = notches[0];
+    let bestDiff = Math.abs(notches[0].heightMm - targetHeightMm);
+    for (let i = 1; i < notches.length; i++) {
+      const diff = Math.abs(notches[i].heightMm - targetHeightMm);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestNotch = notches[i];
+      }
+    }
+
+    const stepDelta = bestNotch.index - current.index;
+    const actualDeltaMm = bestNotch.heightMm - current.heightMm;
+    const actualShiftCm = ((actualDeltaMm * distMm) / SIGHT_RADIUS_MM) / 10;
+    const residualYCm = avgY + actualShiftCm;
+
+    if (stepDelta === 0) {
+      elevValue.textContent = "Pidä " + formatNotch(current);
+    } else if (stepDelta > 0) {
+      elevValue.textContent = "Nosta +" + stepDelta + " pykälää → " + formatNotch(bestNotch);
+    } else {
+      elevValue.textContent = "Laske " + stepDelta + " pykälää → " + formatNotch(bestNotch);
+    }
+
+    elevSub.textContent =
+      "Tarve: " + (neededDeltaHeightMm >= 0 ? "+" : "") + fmt(neededDeltaHeightMm, 3) +
+      " mm. Lähimmällä pykälällä jäännöspoikkeama: " +
+      (residualYCm >= 0 ? "+" : "") + fmt(residualYCm, 1) + " cm.";
+
+    if (targetHeightMm < 0) {
+      elevWarn.textContent = "Tarvittava asetus jää perusasetuksen (1) alapuolelle.";
+    } else if (targetHeightMm > MAJOR_HEIGHTS_MM[6]) {
+      elevWarn.textContent = "Tarvittava asetus ylittää taulukoidun asetuksen 6 (2,65 mm).";
+    } else {
+      elevWarn.textContent = "";
+    }
+
+    const cmPerMark = 5 * (cfg.distanceM / 300);
+    const marksExact = Math.abs(avgX) / cmPerMark;
+    const marksRounded = Math.round(marksExact * 10) / 10;
+
+    if (Math.abs(avgX) < 0.1) {
+      windValue.textContent = "Ei sivusäädön tarvetta";
+      windSub.textContent = "Osumapiste on vaakasuunnassa keskellä.";
+    } else {
+      const moveDir = avgX > 0 ? "oikealle" : "vasemmalle";
+      windValue.textContent = "Siirrä etutähtäintä " + fmt(marksRounded, 1) + " piirtoväliä " + moveDir;
+      windSub.textContent =
+        "1 piirtoväli = " + fmt(cmPerMark, 1) + " cm etäisyydellä " + cfg.distanceM + " m.";
+    }
+  }
+
+  function render() {
+    drawTarget();
+    updateCalculations();
+  }
+
+  canvas.addEventListener("click", function (ev) {
+    const rect = canvas.getBoundingClientRect();
+    const normX = (ev.clientX - rect.left) / rect.width;
+    const normY = (ev.clientY - rect.top) / rect.height;
+    const xCm = normX * (2 * HALF_SPAN_CM) - HALF_SPAN_CM;
+    const yCm = HALF_SPAN_CM - normY * (2 * HALF_SPAN_CM);
+    shots.push({ xCm: xCm, yCm: yCm });
+    render();
+  });
+
+  btn03.addEventListener("click", function () {
+    activeTarget = "03";
+    btn03.classList.add("active");
+    btn01.classList.remove("active");
+    render();
+  });
+
+  btn01.addEventListener("click", function () {
+    activeTarget = "01";
+    btn01.classList.add("active");
+    btn03.classList.remove("active");
+    render();
+  });
+
+  btnUndo.addEventListener("click", function () {
+    shots.pop();
+    render();
+  });
+
+  btnClear.addEventListener("click", function () {
+    shots = [];
+    render();
+  });
+
+  majorSelect.addEventListener("change", render);
+  subSelect.addEventListener("change", render);
+
+  render();
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
